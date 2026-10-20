@@ -1,0 +1,36 @@
+{
+  "blockId": "platgdia-ceamsa/api:1.0.0",
+  "name": "PlatGDIA CEAMSA API",
+  "description": "API REST FastAPI que expone los datos OPC UA almacenados en MariaDB. Proporciona endpoints de consulta, historial, medias y exportación CSV.",
+  "category": "Conector",
+  "tags": ["fastapi", "rest", "opcua", "mariadb", "ceamsa"],
+  "inputs": [
+    {
+      "name": "db_connection",
+      "type": "mysql",
+      "description": "Conexión a MariaDB (platgdia-ceamsa/mariadb)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "rest_api",
+      "type": "http",
+      "description": "API REST en puerto 8000"
+    }
+  ],
+  "ports": [
+    {
+      "name": "http",
+      "port": 8000,
+      "protocol": "HTTP"
+    }
+  ],
+  "image": "platgdia-ceamsa/api:1.0.0",
+  "language": "python",
+  "env": [
+    {"name": "DB_HOST",     "required": true},
+    {"name": "DB_USER",     "required": true},
+    {"name": "DB_PASSWORD", "required": true},
+    {"name": "DB_NAME",     "required": true}
+  ]
+}
