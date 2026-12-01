@@ -1,0 +1,151 @@
+openapi: 3.0.3
+info:
+  title: dtblock-ceamsa-api REST API
+  version: 1.0.0
+  description: >
+    API REST FastAPI que expone los datos OPC UA almacenados en MariaDB
+    para consulta, histórico, medias móviles, escritura y exportación CSV.
+
+servers:
+  - url: http://localhost:8000
+    description: Servicio API principal
+
+paths:
+  /health:
+    get:
+      summary: Comprobación de salud
+      responses:
+        "200":
+          description: Servicio y conexión a MariaDB operativos.
+
+  /tags:
+    get:
+      summary: Listar tags disponibles
+      responses:
+        "200":
+          description: Lista de identificadores de tags distintos en opcua_data.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+
+  /tags/latest:
+    post:
+      summary: Obtener último valor de cada tag
+      responses:
+        "200":
+          description: Lista con el último registro por tag.
+
+  /tags/latest2:
+    post:
+      summary: Obtener último valor de cada tag (consulta optimizada)
+      responses:
+        "200":
+          description: Lista con el último registro por tag.
+
+  /tags/{tag_name}/history:
+    get:
+      summary: Obtener histórico de un tag
+      parameters:
+        - name: tag_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 100
+      responses:
+        "200":
+          description: Registros históricos ordenados descendentemente.
+
+  /tags/write:
+    post:
+      summary: Escribir valor de un tag en MariaDB
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tag_name, value]
+              properties:
+                tag_name:
+                  type: string
+                value:
+                  type: number
+      responses:
+        "200":
+          description: Tag actualizado correctamente.
+
+  /tags/bulk:
+    post:
+      summary: Inserción masiva de valores de tags
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                required: [tag_name, value]
+                properties:
+                  tag_name:
+                    type: string
+                  value:
+                    type: number
+                  timestamp:
+                    type: string
+                    format: date-time
+                  quality:
+                    type: string
+                    default: Good
+                  status_code:
+                    type: integer
+                    default: 0
+      responses:
+        "200":
+          description: Número de filas insertadas.
+
+  /tags/average:
+    post:
+      summary: Media de los últimos N valores por tag
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 5
+      responses:
+        "200":
+          description: Media calculada por tag.
+
+  /tags/history/csv:
+    post:
+      summary: Exportar histórico de tags a CSV
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tag_names, start, end]
+              properties:
+                tag_names:
+                  type: array
+                  items:
+                    type: string
+                start:
+                  type: string
+                end:
+                  type: string
+      responses:
+        "200":
+          description: Fichero CSV descargable.

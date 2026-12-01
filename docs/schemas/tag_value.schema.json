@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DTBlock CEAMSA API - Esquema de valor de tag",
+  "type": "object",
+  "required": ["tag_name", "value"],
+  "properties": {
+    "tag_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador del tag en la tabla opcua_data"
+    },
+    "value": {
+      "type": ["number", "null"],
+      "description": "Valor numérico del tag"
+    },
+    "timestamp": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Marca temporal ISO 8601"
+    },
+    "quality": {
+      "type": ["string", "null"],
+      "default": "Good",
+      "description": "Calidad del dato OPC UA"
+    },
+    "status_code": {
+      "type": ["integer", "null"],
+      "default": 0,
+      "description": "Código de estado numérico"
+    }
+  }
+}

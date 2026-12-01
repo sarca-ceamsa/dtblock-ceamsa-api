@@ -51,7 +51,7 @@ def get_db():
     return MySQLdb.connect(
         host=os.getenv("DB_HOST", "db"),
         user=os.getenv("DB_USER", "opcua"),
-        passwd=os.getenv("DB_PASSWORD", "ceamsa"),
+        passwd=os.getenv("DB_PASSWORD", ""),
         db=os.getenv("DB_NAME", "opcua_data"),
     )
 
