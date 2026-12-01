@@ -1,0 +1,16 @@
+[
+  {
+    "tag_name": "3_TT075",
+    "value": 72.45,
+    "timestamp": "2026-12-01T10:00:00",
+    "quality": "Good",
+    "status_code": 0
+  },
+  {
+    "tag_name": "3_FT385",
+    "value": 18867.5,
+    "timestamp": "2026-12-01T10:00:00",
+    "quality": "Good",
+    "status_code": 0
+  }
+]
