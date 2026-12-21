@@ -1,5 +1,5 @@
 #!/bin/bash
-IMAGE="ceamsa/api:1.0.0"
+IMAGE="ceamsa/api:1.0.1"
 CONTAINER="ceamsa-api-smoke"
 
 docker run -d --name $CONTAINER \
