@@ -1,0 +1,89 @@
+{
+    "schema_version":  "1.1",
+    "id":  "ceamsa.api",
+    "nombre":  "CEAMSA Storage API",
+    "version":  "1.0.1",
+    "socio":  "CEAMSA",
+    "estado":  "en_desarrollo",
+    "descripcion":  "API REST FastAPI que expone endpoints de consulta, históricos, agregaciones, exportación CSV y escritura sobre las series temporales almacenadas en MariaDB.",
+    "categoria":  "Conectores",
+    "etiquetas":  [
+                      "fastapi",
+                      "rest",
+                      "mariadb",
+                      "conector",
+                      "ceamsa"
+                  ],
+    "repositorio":  "docker.io/sarcaceamsa/platgdia-ceamsa-api:1.0.1",
+    "configuracion":  [
+                          {
+                              "nombre":  "DB_HOST",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "mariadb",
+                              "obligatoria":  false,
+                              "descripcion":  "Host del servicio MariaDB."
+                          },
+                          {
+                              "nombre":  "DB_USER",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "ceamsa_user",
+                              "obligatoria":  false,
+                              "descripcion":  "Usuario de MariaDB."
+                          },
+                          {
+                              "nombre":  "DB_PASSWORD",
+                              "tipo":  "String",
+                              "valor_por_defecto":  null,
+                              "obligatoria":  true,
+                              "secreto":  true,
+                              "descripcion":  "Contraseña de acceso a MariaDB."
+                          },
+                          {
+                              "nombre":  "DB_NAME",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "platgdia_ceamsa",
+                              "obligatoria":  false,
+                              "descripcion":  "Nombre de la base de datos."
+                          }
+                      ],
+    "interfaces":  [
+                       {
+                           "id":  "I1",
+                           "tipo":  "Salida",
+                           "medio":  "red",
+                           "protocolo":  "HTTP REST",
+                           "puerto":  8000,
+                           "canal":  "GET /health",
+                           "payload":  {
+                                           "descripcion":  "Estado de salud del servicio API y conectividad a MariaDB.",
+                                           "ejemplo":  {
+                                                           "status":  "healthy"
+                                                       }
+                                       }
+                       },
+                       {
+                           "id":  "I2",
+                           "tipo":  "Salida",
+                           "medio":  "red",
+                           "protocolo":  "HTTP REST",
+                           "puerto":  8000,
+                           "canal":  "POST /tags/latest",
+                           "payload":  {
+                                           "descripcion":  "Último valor registrado para los tags solicitados.",
+                                           "ejemplo":  [
+                                                           {
+                                                               "tag":  "3_TT075_Temperatura_Agua_Dispersión_Cáscara_ºC",
+                                                               "value":  74.985,
+                                                               "timestamp":  "2026-12-01T10:00:00Z"
+                                                           }
+                                                       ]
+                                       }
+                       }
+                   ],
+    "dependencias":  [
+                         "ceamsa.mariadb"
+                     ],
+    "documentacion":  "README.md",
+    "licencia":  "Propietaria",
+    "contacto":  "acomesana@ceamsa.com"
+}
